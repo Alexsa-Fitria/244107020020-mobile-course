@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+
 import '../providers/auth_provider.dart';
 import '../routes.dart';
 
@@ -47,10 +48,9 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                 ? const CircularProgressIndicator()
                 : ElevatedButton(
                     onPressed: () {
-                      ref.read(authStateProvider.notifier).login(
-                            _emailCtrl.text,
-                            _passCtrl.text,
-                          );
+                      ref
+                          .read(authStateProvider.notifier)
+                          .login(_emailCtrl.text, _passCtrl.text);
                     },
                     child: const Text('Login'),
                   ),

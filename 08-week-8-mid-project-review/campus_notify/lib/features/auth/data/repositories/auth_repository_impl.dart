@@ -29,11 +29,16 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  Future<({String? access, Failure? failure})> refresh(String refreshToken) async {
+  Future<({String? access, Failure? failure})> refresh(
+    String refreshToken,
+  ) async {
     try {
       await Future.delayed(const Duration(milliseconds: 300));
       if (refreshToken.isEmpty) {
-        return (access: null, failure: const AuthFailure('Refresh token hilang'));
+        return (
+          access: null,
+          failure: const AuthFailure('Refresh token hilang'),
+        );
       }
       return (
         access: 'mock-access-renewed-${DateTime.now().millisecondsSinceEpoch}',

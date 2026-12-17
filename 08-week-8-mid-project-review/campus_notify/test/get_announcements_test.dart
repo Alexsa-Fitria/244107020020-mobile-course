@@ -11,7 +11,7 @@ class FakeAnnouncementRepository implements AnnouncementRepository {
 
   @override
   Future<({List<Announcement> announcements, Failure? failure})>
-      fetchAnnouncements() async {
+  fetchAnnouncements() async {
     if (fail) {
       return (
         announcements: const <Announcement>[],
@@ -24,14 +24,16 @@ class FakeAnnouncementRepository implements AnnouncementRepository {
 
 void main() {
   test('GetAnnouncements meneruskan daftar dari repository', () async {
-    final repo = FakeAnnouncementRepository(items: [
-      Announcement(
-        id: '1',
-        title: 'Libur',
-        body: 'Kampus libur',
-        publishedAt: DateTime(2026, 9, 27),
-      ),
-    ]);
+    final repo = FakeAnnouncementRepository(
+      items: [
+        Announcement(
+          id: '1',
+          title: 'Libur',
+          body: 'Kampus libur',
+          publishedAt: DateTime(2026, 9, 27),
+        ),
+      ],
+    );
     final result = await GetAnnouncements(repo).call();
     expect(result.failure, isNull);
     expect(result.announcements.length, 1);

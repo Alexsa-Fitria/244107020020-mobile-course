@@ -1,11 +1,13 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../features/auth/presentation/providers/auth_providers.dart';
 
 export '../features/auth/presentation/providers/auth_providers.dart'
     show authRepositoryProvider, tokenStoreProvider;
 
-final authStateProvider =
-    AsyncNotifierProvider<AuthNotifier, bool>(AuthNotifier.new);
+final authStateProvider = AsyncNotifierProvider<AuthNotifier, bool>(
+  AuthNotifier.new,
+);
 
 class AuthNotifier extends AsyncNotifier<bool> {
   @override
@@ -17,20 +19,18 @@ class AuthNotifier extends AsyncNotifier<bool> {
   Future<void> login(String email, String password) async {
     state = const AsyncLoading();
     state = await AsyncValue.guard(() async {
-      final result = await ref.read(authRepositoryProvider).login(
-            email: email,
-            password: password,
-          );
+      final result = await ref
+          .read(authRepositoryProvider)
+          .login(email: email, password: password);
 
       if (result.failure != null) {
         throw Exception(result.failure!.message);
       }
       final session = result.session!;
 
-      await ref.read(tokenStoreProvider).save(
-            access: session.access,
-            refresh: session.refresh,
-          );
+      await ref
+          .read(tokenStoreProvider)
+          .save(access: session.access, refresh: session.refresh);
       return true;
     });
   }

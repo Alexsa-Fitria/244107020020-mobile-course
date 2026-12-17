@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../../../../data/api_client.dart';
 import '../../../../data/legacy_providers.dart';
 import '../../../auth/presentation/providers/auth_providers.dart';
