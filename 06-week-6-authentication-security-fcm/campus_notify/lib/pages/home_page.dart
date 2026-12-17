@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:firebase_messaging/firebase_messaging.dart'; // Tambahkan import ini
 import '../providers/auth_provider.dart';
-import '../messaging/push_service.dart'; // Tambahkan import ini
+import '../messaging/push_service.dart';
+import '../routes.dart';
 
 class HomePage extends ConsumerStatefulWidget {
   const HomePage({super.key});
@@ -18,23 +18,28 @@ class _HomePageState extends ConsumerState<HomePage> {
   @override
   void initState() {
     super.initState();
-    _setupFcm();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _setupFcm());
   }
 
   Future<void> _setupFcm() async {
-    // 1. Minta Izin Notifikasi
-    await requestNotificationPermission();
-    
-    // 2. Ambil Token dan Tampilkan (dipotong 12 karakter)
-    await initFcmToken(
-      onToken: (token) async {
-        if (mounted) {
-          setState(() {
-            _tokenSnippet = '${token.substring(0, 12)}...';
-          });
-        }
-      },
-    );
+    try {
+      final granted = await requestNotificationPermission();
+      if (!granted) debugPrint('Notifikasi ditolak user');
+
+      await initFcmToken(
+        onToken: (token) async {
+          if (mounted) {
+            setState(() {
+              _tokenSnippet = token.length > 12
+                  ? '${token.substring(0, 12)}...'
+                  : token;
+            });
+          }
+        },
+      );
+    } catch (e) {
+      debugPrint('FCM setup error: $e');
+    }
   }
 
   @override
@@ -45,11 +50,11 @@ class _HomePageState extends ConsumerState<HomePage> {
         actions: [
           IconButton(
             icon: const Icon(Icons.logout),
-            onPressed: () {
-              ref.read(authStateProvider.notifier).logout();
-              context.go('/login');
+            onPressed: () async {
+              await ref.read(authStateProvider.notifier).logout();
+              if (context.mounted) context.go(Routes.login);
             },
-          )
+          ),
         ],
       ),
       body: Center(
@@ -58,15 +63,17 @@ class _HomePageState extends ConsumerState<HomePage> {
           children: [
             const Text('Selamat datang di Campus Notify!'),
             const SizedBox(height: 20),
-            
-            // --- BUKTI PRAKTIKUM 2: TAMPILAN TOKEN ---
-            const Text('FCM Token (12 karakter pertama):', style: TextStyle(fontWeight: FontWeight.bold)),
-            Text(_tokenSnippet, style: const TextStyle(color: Colors.blue, fontSize: 18)),
+            const Text(
+              'FCM Token (12 karakter pertama):',
+              style: TextStyle(fontWeight: FontWeight.bold),
+            ),
+            Text(
+              _tokenSnippet,
+              style: const TextStyle(color: Colors.blue, fontSize: 18),
+            ),
             const SizedBox(height: 20),
-            // -----------------------------------------
-
             ElevatedButton(
-              onPressed: () => context.go('/pengumuman/123'),
+              onPressed: () => context.go(Routes.announcementById('123')),
               child: const Text('Lihat Pengumuman'),
             ),
           ],

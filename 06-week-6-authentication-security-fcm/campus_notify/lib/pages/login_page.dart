@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../providers/auth_provider.dart';
+import '../routes.dart';
 
 class LoginPage extends ConsumerStatefulWidget {
   const LoginPage({super.key});
@@ -20,7 +21,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
 
     ref.listen(authStateProvider, (previous, next) {
       if (next.value == true) {
-        context.go('/'); // Kalau sukses login, pindah ke Home
+        context.go(Routes.home);
       }
     });
 

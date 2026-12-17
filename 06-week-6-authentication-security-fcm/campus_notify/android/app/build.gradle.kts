@@ -17,11 +17,11 @@ android {
     }
 
     // Matikan paksa CMake/JNI yang bikin error file lock
-    externalNativeBuild {
-        cmake {
+    //externalNativeBuild {
+    //    cmake {
             // Dikosongkan agar Gradle tidak memproses CMake
-        }
-    }
+    //    }
+    //}
 
     defaultConfig {
         applicationId = "com.example.campus_notify"

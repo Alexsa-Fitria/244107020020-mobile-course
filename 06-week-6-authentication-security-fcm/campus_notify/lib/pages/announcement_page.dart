@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import '../routes.dart';
 
 class AnnouncementPage extends StatelessWidget {
   final String id;
@@ -16,7 +17,7 @@ class AnnouncementPage extends StatelessWidget {
             Text('Ini adalah halaman pengumuman dengan ID: $id'),
             const SizedBox(height: 20),
             ElevatedButton(
-              onPressed: () => context.go('/'),
+              onPressed: () => context.go(Routes.home),
               child: const Text('Kembali ke Home'),
             ),
           ],
