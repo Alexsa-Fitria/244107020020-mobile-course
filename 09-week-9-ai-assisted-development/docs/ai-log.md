@@ -72,6 +72,7 @@ final filteredAnnouncementsProvider =
   );
 });
 ```
+- **Catatan verifikasi API**: Output awal AI memakai `StateProvider`, namun pada flutter_riverpod 3.5.0 `StateProvider` tidak tersedia default → diganti ke `NotifierProvider<SearchQueryNotifier, String>` (lihat `announcement_providers.dart`).
 
 ### 3.3 UI HomePage (Kandidat)
 
@@ -164,11 +165,11 @@ void main() {
 ## 4. Verifikasi 6 Langkah
 
 - [x] Baca tiap baris.
-- [ ] Cek import domain bersih.
-- [ ] Cek API nyata (grep/autocomplete).
-- [ ] `flutter analyze` nol warning.
-- [ ] 1 test sukses + 1 test gagal.
-- [ ] Uji manual 3 query.
+- [x] Cek import domain bersih.
+- [x] Cek API nyata (grep/autocomplete).
+- [x] `flutter analyze` nol warning.
+- [x] 1 test sukses + 1 test gagal.
+- [x] Uji manual 3 query.
 
 ## 5. Debug Log
 
@@ -185,4 +186,3 @@ void main() {
 | 2 | Tambah caching di use case | Saran | Tolak | Use case harus murni; caching di data layer | grep domain bebas Dio |
 | 3 | Pecah widget list | Saran | Terima + refactor | Build terlalu panjang | flutter analyze bersih |
 
-*Catatan: Jika bagian ini sudah tersedia di file Anda, lewati saja.*
